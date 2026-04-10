@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Portfolio — Mathias Noah</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Syne:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-follower" id="cursor-follower"></div>
+
+  <nav class="nav" id="nav">
+    <div class="nav-logo"><span class="logo-initials">NM</span></div>
+    <ul class="nav-links">
+      <li><a href="#work" class="nav-link">Projets</a></li>
+      <li><a href="#skills" class="nav-link">Compétences</a></li>
+      <li><a href="#players" class="nav-link">Joueurs</a></li>
+      <li><a href="#contact" class="nav-link">Contact</a></li>
+    </ul>
+    <div class="nav-menu" id="navMenu">
+      <span></span><span></span><span></span>
+    </div>
+  </nav>
+
+  <div class="mobile-menu" id="mobileMenu">
+    <ul>
+      <li><a href="#work" class="mobile-link">Projets</a></li>
+      <li><a href="#skills" class="mobile-link">Compétences</a></li>
+      <li><a href="#players" class="mobile-link">Joueurs</a></li>
+      <li><a href="#contact" class="mobile-link">Contact</a></li>
+    </ul>
+  </div>
+
+  <!-- HERO -->
+   <div class="hero-bg">
+  <!-- Ajoute ces 3 lignes ↓ -->
+  <video class="hero-video" autoplay muted loop playsinline>
+    <source src="videos/hero-bg.mp4" type="video/mp4">
+  </video>
+  <!-- Fin de l'ajout -->
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+  <div class="noise-overlay"></div>
+</div>
+  <section class="hero" id="home">
+    <div class="hero-bg">
+      <div class="orb orb-1"></div>
+      <div class="orb orb-2"></div>
+      <div class="orb orb-3"></div>
+      <div class="noise-overlay"></div>
+    </div>
+
+    <div class="hero-content">
+      <div class="hero-tag reveal-up">
+        <span class="tag-dot"></span>
+        Disponible pour une alternance
+      </div>
+      <h1 class="hero-title">
+        <span class="title-line reveal-up" style="--delay:0.1s">Mathias</span>
+        <span class="title-line reveal-up" style="--delay:0.25s">Noah</span>
+      </h1>
+      <p class="hero-sub reveal-up" style="--delay:0.4s">
+        Designer &amp; Recherche d'alternance en communication<br>
+        <span class="hero-sub-accent">Région Grand-Est</span>
+      </p>
+      <div class="hero-cta reveal-up" style="--delay:0.5s">
+        <a href="#work" class="btn-primary">Voir mes projets</a>
+        <a href="#contact" class="btn-ghost">Me contacter</a>
+      </div>
+    </div>
+
+    
+
+    <div class="hero-scroll">
+      <div class="scroll-line"></div>
+      <span>Défiler</span>
+    </div>
+  </section>
+
+  <!-- MARQUEE -->
+  <div class="marquee-wrap">
+    <div class="marquee-track">
+      <span>Design</span><span class="sep">✦</span>
+      <span>Photo</span><span class="sep">✦</span>
+      <span>Vidéo</span><span class="sep">✦</span>
+      <span>Création</span><span class="sep">✦</span>
+      <span>Affiche</span><span class="sep">✦</span>
+      <span>Sport</span><span class="sep">✦</span>
+      <span>Passion</span><span class="sep">✦</span>
+      <span>Design</span><span class="sep">✦</span>
+      <span>Photo</span><span class="sep">✦</span>
+      <span>Vidéo</span><span class="sep">✦</span>
+      <span>Création</span><span class="sep">✦</span>
+      <span>Affiche</span><span class="sep">✦</span>
+      <span>Sport</span><span class="sep">✦</span>
+      <span>Passion</span><span class="sep">✦</span>
+    </div>
+  </div>
+
+  <!-- WORK -->
+  <section class="work" id="work">
+    <div class="container">
+      <div class="section-label reveal-up">01 — Projets</div>
+      <h2 class="section-title reveal-up">Travaux<br><em>sélectionnés</em></h2>
+    </div>
+
+    <div class="projects-grid">
+
+      <article class="project-card project-large reveal-up">
+        <a href="projet-1.html" class="project-inner-link">
+          <div class="project-img-wrap">
+            <img src="images/elohim.jpg" alt="Projet 1" style="object-position: center 5%;"
+                 onerror="this.style.display='none'; this.parentElement.querySelector('.img-placeholder').style.display='flex'" />
+            <div class="img-placeholder"><span>Image Projet 1</span></div>
+            <div class="project-overlay"><span class="project-link-btn">Voir le projet →</span></div>
+          </div>
+          <div class="project-info">
+            <div class="project-meta">
+              <span class="project-tag">Photos</span>
+              <span class="project-tag">Handball</span>
+              <span class="project-year">2026</span>
+            </div>
+            <h3 class="project-title">Photographe</h3>
+            <p class="project-desc">Photographe dans le club du Dijon Metropole Handball.</p>
+          </div>
+        </a>
+      </article>
+
+      <article class="project-card project-large reveal-up" style="--delay:0.1s">
+        <a href="projet-2.html" class="project-inner-link">
+          <div class="project-img-wrap">
+            <img src="images/quentin.jpg" alt="Projet 2" style="object-position: center 5%;"
+                 onerror="this.style.display='none'; this.parentElement.querySelector('.img-placeholder').style.display='flex'" />
+            <div class="img-placeholder"><span>Image Projet 2</span></div>
+            <div class="project-overlay"><span class="project-link-btn">Voir le projet →</span></div>
+          </div>
+          <div class="project-info">
+            <div class="project-meta">
+              <span class="project-tag">Photos</span>
+              <span class="project-tag">Handball</span>
+              <span class="project-year">2026</span>
+            </div>
+            <h3 class="project-title">Communication</h3>
+            <p class="project-desc">Communication de mon club de handball sur les réseaux sociaux.</p>
+          </div>
+        </a>
+      </article>
+
+      <article class="project-card project-wide reveal-up" style="--delay:0.2s">
+        <a href="projet-4.html" class="project-inner-link">
+          <div class="project-img-wrap">
+            <img src="images/affiches.png" alt="Projet 4"
+                 onerror="this.style.display='none'; this.parentElement.querySelector('.img-placeholder').style.display='flex'" />
+            <div class="img-placeholder"><span>Image Projet 4</span></div>
+            <div class="project-overlay"><span class="project-link-btn">Voir le projet →</span></div>
+          </div>
+          <div class="project-info">
+            <div class="project-meta">
+              <span class="project-tag">Photoshop</span>
+              <span class="project-tag">Affiches</span>
+              <span class="project-year">2024–2026</span>
+            </div>
+            <h3 class="project-title">Création d'affiches sur les réseaux sociaux.</h3>
+            <p class="project-desc">Collaboration avec des sportifs sur Instagram.</p>
+          </div>
+        </a>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section class="skills" id="skills">
+    <div class="container">
+      <div class="section-label reveal-up">02 — Compétences</div>
+      <h2 class="section-title reveal-up">Mes<br><em>compétences</em></h2>
+      <div class="skills-grid">
+        <div class="skill-group reveal-up">
+          <h3 class="skill-group-title">Outils</h3>
+          <ul class="skill-list">
+            <li><span>Photoshop</span><div class="skill-bar"><div class="skill-fill" data-width="80"></div></div></li>
+            <li><span>Illustrator</span><div class="skill-bar"><div class="skill-fill" data-width="65"></div></div></li>
+            <li><span>Lightroom</span><div class="skill-bar"><div class="skill-fill" data-width="75"></div></div></li>
+            <li><span>Canva</span><div class="skill-bar"><div class="skill-fill" data-width="95"></div></div></li>
+          </ul>
+        </div>
+        <div class="skill-group reveal-up" style="--delay:0.1s">
+          <h3 class="skill-group-title">Communication</h3>
+          <ul class="skill-list">
+            <li><span>Création de contenu</span><div class="skill-bar"><div class="skill-fill" data-width="90"></div></div></li>
+            <li><span>Réseaux sociaux</span><div class="skill-bar"><div class="skill-fill" data-width="88"></div></div></li>
+            <li><span>Photographie</span><div class="skill-bar"><div class="skill-fill" data-width="85"></div></div></li>
+            <li><span>Vidéographie</span><div class="skill-bar"><div class="skill-fill" data-width="78"></div></div></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- JOUEURS -->
+  <section class="players" id="players">
+    <div class="container">
+      <div class="section-label reveal-up">03 — Collaborations</div>
+      <h2 class="section-title reveal-up">Joueurs avec qui<br><em>j'ai travaillé</em></h2>
+      <p class="players-intro reveal-up">Des athlètes professionnels avec lesquels j'ai eu la chance de collaborer pour des shootings, contenus et communications.</p>
+
+      <div class="players-list">
+
+        <!-- ✦ JOUEUR 1 — modifiez les infos ici ✦ -->
+        <div class="player-row reveal-up">
+          <div class="player-num">01</div>
+          <div class="player-info">
+            <span class="player-name">Nikola Karabatic</span>
+            <span class="player-club">Équipe de France & Paris Saint-Germain</span>
+          </div>
+          <div class="player-tags">
+            <span class="player-tag">Pro D1</span>
+          </div>
+          <a href="https://www.instagram.com/nikolakarabatic44/?hl=fr" target="_blank" rel="noopener" class="player-insta">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+            @nikolakarabatic44
+          </a>
+        </div>
+
+        <!-- ✦ JOUEUR 2 ✦ -->
+        <div class="player-row reveal-up" style="--delay:0.05s">
+          <div class="player-num">02</div>
+          <div class="player-info">
+            <span class="player-name">Elohim Prandi</span>
+            <span class="player-club">Équipe de France & Paris Saint-Germain</span>
+          </div>
+          <div class="player-tags">
+            <span class="player-tag">Pro D2</span>
+          </div>
+          <a href="https://www.instagram.com/elohimprandi71/?hl=fr" target="_blank" rel="noopener" class="player-insta">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+            @elohimprandi71
+          </a>
+        </div>
+
+        <!-- ✦ JOUEUR 3 ✦ -->
+        <div class="player-row reveal-up" style="--delay:0.1s">
+          <div class="player-num">03</div>
+          <div class="player-info">
+            <span class="player-name">Melvyn Richardson</span>
+            <span class="player-club">Équipe de France & Barcelone & Wisla Plock</span>
+          </div>
+          <div class="player-tags">
+            <span class="player-tag">National</span>
+          </div>
+          <a href="https://www.instagram.com/melvyn_richardson/?hl=fr" target="_blank" rel="noopener" class="player-insta">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+            @melvyn_richardson
+          </a>
+        </div>
+
+        <!-- ✦ JOUEUR 4 ✦ -->
+        <div class="player-row reveal-up" style="--delay:0.15s">
+          <div class="player-num">04</div>
+          <div class="player-info">
+            <span class="player-name">Vincent Gérard</span>
+            <span class="player-club">Équipe de France & Saint-Raphaël & Istres & Barcelone</span>
+          </div>
+          <div class="player-tags">
+            <span class="player-tag">Pro D1</span>
+          </div>
+          <a href="https://www.instagram.com/gerardvin/?hl=fr" target="_blank" rel="noopener" class="player-insta">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+            @gerardvin
+          </a>
+        </div>
+
+        <!-- ✦ JOUEUR 5 ✦ -->
+        <div class="player-row reveal-up" style="--delay:0.2s">
+          <div class="player-num">05</div>
+          <div class="player-info">
+            <span class="player-name">Valentin Porte</span>
+            <span class="player-club">Équipe de France & Montpellier HB</span>
+          </div>
+          <div class="player-tags">
+            <span class="player-tag">Équipe de France</span>
+          </div>
+          <a href="https://www.instagram.com/valhand28/?hl=fr" target="_blank" rel="noopener" class="player-insta">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+            @valhand28
+          </a>
+        </div>
+
+        <!-- ✦ DUPLIQUEZ UN BLOC player-row POUR AJOUTER D'AUTRES JOUEURS ✦ -->
+
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact" id="contact">
+    <div class="contact-bg"><div class="orb orb-c1"></div></div>
+    <div class="container">
+      <div class="section-label reveal-up">04 — Contact</div>
+      <div class="contact-grid contact-grid-solo">
+        <div class="contact-text">
+          <h2 class="section-title reveal-up">Travaillons<br><em>ensemble</em></h2>
+          <p class="contact-desc reveal-up">Vous avez un projet en tête ? Je suis disponible pour de nouvelles collaborations. Parlons-en !</p>
+          <div class="social-links reveal-up">
+            <a href="https://www.linkedin.com/in/noah-mathias-8270733ab/" class="social-btn">LinkedIn</a>
+            <a href="https://www.instagram.com/noah.mathias.handball/" class="social-btn">Instagram</a>
+          </div>
+        </div>
+        <form class="contact-form reveal-right" id="contactForm">
+          <div class="form-row">
+            <div class="form-group">
+              <input type="text" id="name" placeholder=" " required />
+              <label for="name">Votre nom</label>
+            </div>
+            <div class="form-group">
+              <input type="email" id="email" placeholder=" " required />
+              <label for="email">Votre email</label>
+            </div>
+          </div>
+          <div class="form-group">
+            <input type="text" id="subject" placeholder=" " />
+            <label for="subject">Sujet</label>
+          </div>
+          <div class="form-group">
+            <textarea id="message" placeholder=" " rows="5" required></textarea>
+            <label for="message">Votre message</label>
+          </div>
+          <button type="submit" class="btn-primary btn-full">
+            <span>Envoyer le message</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container footer-i

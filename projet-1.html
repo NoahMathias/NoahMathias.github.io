@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Projet 1 — Mathias Noah</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Syne:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="project-page">
+
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-follower" id="cursor-follower"></div>
+
+  <nav class="nav scrolled" id="nav">
+    <div class="nav-logo"><a href="index.html"><span class="logo-initials">NM</span></a></div>
+    <ul class="nav-links">
+      <li><a href="index.html#work" class="nav-link">Projets</a></li>
+      <li><a href="index.html#skills" class="nav-link">Compétences</a></li>
+      <li><a href="#players" class="nav-link">Joueurs</a></li>
+      <li><a href="index.html#contact" class="nav-link">Contact</a></li>
+    </ul>
+    <div class="nav-menu" id="navMenu">
+      <span></span><span></span><span></span>
+    </div>
+  </nav>
+
+  <div class="mobile-menu" id="mobileMenu">
+    <ul>
+      <li><a href="index.html#work" class="mobile-link">Projets</a></li>
+      <li><a href="index.html#skills" class="mobile-link">Compétences</a></li>
+      <li><a href="index.html#contact" class="mobile-link">Contact</a></li>
+    </ul>
+  </div>
+
+  <!-- HERO PROJET -->
+  <div class="projet-hero">
+    <div class="projet-hero-bg">
+      <img src="images/psgbanniere.png" alt="Projet 1" class="projet-hero-img"
+           onerror="this.style.display='none'" />
+      <div class="projet-hero-overlay"></div>
+    </div>
+    <div class="container projet-hero-content">
+      <a href="index.html" class="back-link">← Retour aux projets</a>
+      <div class="projet-tags">
+        <span class="project-tag">Photos</span>
+        <span class="project-tag">Handball</span>
+        <span class="project-year-badge">2026</span>
+      </div>
+      <h1 class="projet-title">Photographe</h1>
+      <p class="projet-subtitle">Photographe dans le club du Dijon Metropole Handball.</p>
+    </div>
+  </div>
+
+  <!-- CONTENU PROJET -->
+  <main class="projet-main">
+    <div class="container">
+
+      <!-- INFOS RAPIDES -->
+      <div class="projet-meta-bar reveal-up">
+        <div class="pmeta-item">
+          <span class="pmeta-label">Lieu</span>
+          <span class="pmeta-val">Palais des Sports Jean-Michel Geoffroy - Dijon</span>
+        </div>
+        <div class="pmeta-item">
+          <span class="pmeta-label">Date</span>
+          <span class="pmeta-val">2026</span>
+        </div>
+        <div class="pmeta-item">
+          <span class="pmeta-label">Catégorie</span>
+          <span class="pmeta-val">Photographie sportive</span>
+        </div>
+        <div class="pmeta-item">
+          <span class="pmeta-label">Outils</span>
+          <span class="pmeta-val">Lightroom, Photoshop</span>
+        </div>
+      </div>
+
+      <!-- DESCRIPTION -->
+      <div class="projet-body reveal-up">
+        <div class="projet-desc-block">
+          <h2>Photographe du Dijon Metropole Handball</h2>
+          <p>
+           Depuis septembre 2025, j'ai la chance d'être l'un des photographes de ce club. Monsieur Marc Poletti a décidé de me faire confiance pour être sur les bords des terrains. J'envoie ensuite mes photos au community manager du club qui peut les réutiliser pour les affiches ou encore faire un post "Retour en images".
+          </p>
+          <p>
+            Comment j'ai obtenu mon accréditation ? J'ai commencé à créer des designs de "Jour de Match" pour les joueurs du club. Petit à petit, les joueurs ont commencé à me faire confiance. J'ai également demandé au club de leur réaliser l'affiche de fin de saison de "Champions de Proligue", le community manager m'a fait confiance et cela m'a permit de me faire connaitre de plus en plus dans ce milieu.
+        </div>
+        <div class="projet-results-block">
+          <h2>Logiciels utilisés : </h2>
+          <ul class="projet-results-list">
+            <li><span class="result-dot">✦</span>Photoshop</li>
+             <li><span class="result-dot">✦</span>Lightroom</li>
+          
+              <h2>Matériels utilisés : </h2>
+          <ul class="projet-results-list">
+            <li><span class="result-dot">✦</span>EOS 5D MARK 4</li>
+             <li><span class="result-dot">✦</span>Canon EF 24-70mm f/2.8</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- GALERIE IMAGES -->
+      <!-- ✦ AJOUTEZ VOS IMAGES ICI ✦ -->
+      <div class="projet-gallery reveal-up">
+
+        <div class="gallery-item gallery-large">
+          <img src="images/psgbanniere.png" alt="Photo 1"
+               style="object-position: center 5%;"
+               onerror="this.style.display='none'; this.parentElement.style.background='#1a1a1a'" />
+        </div>
+
+        <div class="gallery-item gallery-wide">
+          <img src="images/champions.png" alt="Photo 4"
+               onerror="this.style.background='#1a1a1a'; this.style.display='block'; this.src=''" />
+        </div>
+        
+
+        <div class="gallery-item gallery-wide">
+          <img src="images/dijonaffiches.png" alt="Photo 4"
+               onerror="this.style.background='#1a1a1a'; this.style.display='block'; this.src=''" />
+        </div>
+
+      </div>
+
+      <!-- NAVIGATION ENTRE PROJETS -->
+      <div class="projet-nav reveal-up">
+        <a href="index.html" class="projet-nav-back">
+          <span>← Tous les projets</span>
+        </a>
+        <a href="projet-2.html" class="projet-nav-next">
+          <span class="pnav-label">Projet suivant</span>
+          <span class="pnav-title">Créations pour mon club de handball →</span>
+        </a>
+      </div>
+
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-logo">NM</div>
+      <p class="footer-copy">© 2026 Mathias Noah. Tous droits réservés.</p>
+      <a href="#" class="back-top">↑ Haut</a>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
