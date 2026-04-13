@@ -36,19 +36,12 @@
   </div>
 
   <!-- HERO -->
-   <div class="hero-bg">
-  <!-- Ajoute ces 3 lignes ↓ -->
-  <video class="hero-video" autoplay muted loop playsinline>
-    <source src="videos/hero-bg.mp4" type="video/mp4">
-  </video>
-  <!-- Fin de l'ajout -->
-  <div class="orb orb-1"></div>
-  <div class="orb orb-2"></div>
-  <div class="orb orb-3"></div>
-  <div class="noise-overlay"></div>
-</div>
   <section class="hero" id="home">
     <div class="hero-bg">
+      <!-- Vidéo fond -->
+      <video class="hero-video" autoplay muted loop playsinline>
+        <source src="images/video.mp4" type="video/mp4">
+      </video>
       <div class="orb orb-1"></div>
       <div class="orb orb-2"></div>
       <div class="orb orb-3"></div>
@@ -65,7 +58,7 @@
         <span class="title-line reveal-up" style="--delay:0.25s">Noah</span>
       </h1>
       <p class="hero-sub reveal-up" style="--delay:0.4s">
-        Designer &amp; Recherche d'alternance en communication<br>
+        Recherche d'alternance en communication<br>
         <span class="hero-sub-accent">Région Grand-Est</span>
       </p>
       <div class="hero-cta reveal-up" style="--delay:0.5s">
@@ -73,8 +66,6 @@
         <a href="#contact" class="btn-ghost">Me contacter</a>
       </div>
     </div>
-
-    
 
     <div class="hero-scroll">
       <div class="scroll-line"></div>
@@ -171,6 +162,26 @@
         </a>
       </article>
 
+      <article class="project-card project-wide reveal-up" style="--delay:0.2s">
+        <a href="projet-5.html" class="project-inner-link">
+          <div class="project-img-wrap">
+            <img src="images/affiches.png" alt="Projet 5"
+                 onerror="this.style.display='none'; this.parentElement.querySelector('.img-placeholder').style.display='flex'" />
+            <div class="img-placeholder"><span>Image Projet 4</span></div>
+            <div class="project-overlay"><span class="project-link-btn">Voir le projet →</span></div>
+          </div>
+          <div class="project-info">
+            <div class="project-meta">
+              <span class="project-tag">Photoshop</span>
+              <span class="project-tag">Affiches</span>
+              <span class="project-year">2024–2026</span>
+            </div>
+            <h3 class="project-title">Projets Universitaires.</h3>
+            <p class="project-desc">Travaux réalisés durant ma formation : BUT MMI - Troyes</p>
+          </div>
+        </a>
+      </article>
+
     </div>
   </section>
 
@@ -211,87 +222,70 @@
 
       <div class="players-list">
 
-        <!-- ✦ JOUEUR 1 — modifiez les infos ici ✦ -->
         <div class="player-row reveal-up">
           <div class="player-num">01</div>
           <div class="player-info">
             <span class="player-name">Nikola Karabatic</span>
-            <span class="player-club">Équipe de France & Paris Saint-Germain</span>
+            <span class="player-club">Équipe de France &amp; Paris Saint-Germain</span>
           </div>
-          <div class="player-tags">
-            <span class="player-tag">Pro D1</span>
-          </div>
+          <div class="player-tags"></div>
           <a href="https://www.instagram.com/nikolakarabatic44/?hl=fr" target="_blank" rel="noopener" class="player-insta">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
             @nikolakarabatic44
           </a>
         </div>
 
-        <!-- ✦ JOUEUR 2 ✦ -->
         <div class="player-row reveal-up" style="--delay:0.05s">
           <div class="player-num">02</div>
           <div class="player-info">
             <span class="player-name">Elohim Prandi</span>
-            <span class="player-club">Équipe de France & Paris Saint-Germain</span>
+            <span class="player-club">Équipe de France &amp; Paris Saint-Germain</span>
           </div>
-          <div class="player-tags">
-            <span class="player-tag">Pro D2</span>
-          </div>
+          <div class="player-tags"></div>
           <a href="https://www.instagram.com/elohimprandi71/?hl=fr" target="_blank" rel="noopener" class="player-insta">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
             @elohimprandi71
           </a>
         </div>
 
-        <!-- ✦ JOUEUR 3 ✦ -->
         <div class="player-row reveal-up" style="--delay:0.1s">
           <div class="player-num">03</div>
           <div class="player-info">
             <span class="player-name">Melvyn Richardson</span>
-            <span class="player-club">Équipe de France & Barcelone & Wisla Plock</span>
+            <span class="player-club">Équipe de France &amp; Barcelone &amp; Wisla Plock</span>
           </div>
-          <div class="player-tags">
-            <span class="player-tag">National</span>
-          </div>
+          <div class="player-tags"></div>
           <a href="https://www.instagram.com/melvyn_richardson/?hl=fr" target="_blank" rel="noopener" class="player-insta">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
             @melvyn_richardson
           </a>
         </div>
 
-        <!-- ✦ JOUEUR 4 ✦ -->
         <div class="player-row reveal-up" style="--delay:0.15s">
           <div class="player-num">04</div>
           <div class="player-info">
             <span class="player-name">Vincent Gérard</span>
-            <span class="player-club">Équipe de France & Saint-Raphaël & Istres & Barcelone</span>
+            <span class="player-club">Équipe de France &amp; Saint-Raphaël &amp; Istres &amp; Barcelone</span>
           </div>
-          <div class="player-tags">
-            <span class="player-tag">Pro D1</span>
-          </div>
+          <div class="player-tags"></div>
           <a href="https://www.instagram.com/gerardvin/?hl=fr" target="_blank" rel="noopener" class="player-insta">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
             @gerardvin
           </a>
         </div>
 
-        <!-- ✦ JOUEUR 5 ✦ -->
         <div class="player-row reveal-up" style="--delay:0.2s">
           <div class="player-num">05</div>
           <div class="player-info">
             <span class="player-name">Valentin Porte</span>
-            <span class="player-club">Équipe de France & Montpellier HB</span>
+            <span class="player-club">Équipe de France &amp; Montpellier HB</span>
           </div>
-          <div class="player-tags">
-            <span class="player-tag">Équipe de France</span>
-          </div>
+          <div class="player-tags"></div>
           <a href="https://www.instagram.com/valhand28/?hl=fr" target="_blank" rel="noopener" class="player-insta">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
             @valhand28
           </a>
         </div>
-
-        <!-- ✦ DUPLIQUEZ UN BLOC player-row POUR AJOUTER D'AUTRES JOUEURS ✦ -->
 
       </div>
     </div>
@@ -340,4 +334,13 @@
   </section>
 
   <footer class="footer">
-    <div class="container footer-i
+    <div class="container footer-inner">
+      <div class="footer-logo">NM</div>
+      <p class="footer-copy">© 2026 Mathias Noah — Tous droits réservés</p>
+      <a href="#home" class="back-top">↑ Haut de page</a>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

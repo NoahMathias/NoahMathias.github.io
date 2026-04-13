@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Projets Universitaires — Mathias Noah</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Syne:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+
+    /* ─────────────────────────────────────────
+       STYLES SPÉCIFIQUES PAGE UNIVERSITAIRE
+    ───────────────────────────────────────── */
+
+    /* Hero de la page */
+    .univ-hero {
+      min-height: 60vh;
+      display: flex;
+      align-items: flex-end;
+      position: relative;
+      overflow: hidden;
+      padding: 0;
+    }
+    .univ-hero-bg {
+      position: absolute; inset: 0; pointer-events: none;
+    }
+    .univ-hero-bg .orb-1 {
+      width: 600px; height: 600px; top: -20%; right: -5%;
+    }
+    .univ-hero-bg .orb-2 {
+      width: 300px; height: 300px; bottom: 0; left: 10%;
+    }
+    .univ-hero-overlay {
+      display: none;
+    }
+    .univ-hero-content {
+      position: relative; z-index: 2;
+      padding: 0 2.5rem 3.5rem;
+      max-width: 1280px; margin: 0 auto; width: 100%;
+    }
+
+    /* Grid des projets */
+    .univ-section {
+      background: var(--bg);
+      padding: 6rem 0;
+    }
+
+    /* Card projet universitaire */
+    .univ-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 2rem;
+      margin-top: 4rem;
+    }
+
+    .univ-card {
+      grid-column: span 6;
+      background: var(--bg-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      transition: border-color .3s, transform .4s var(--ease);
+      display: flex;
+      flex-direction: column;
+    }
+    .univ-card:hover {
+      border-color: rgba(201,169,110,.35);
+      transform: translateY(-6px);
+    }
+    .univ-card-full {
+      grid-column: span 12;
+    }
+
+    /* Zone image / placeholder */
+    .univ-card-visual {
+      position: relative;
+      aspect-ratio: 16/9;
+      background: var(--surface);
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .univ-card-full .univ-card-visual {
+      aspect-ratio: 21/8;
+    }
+    .univ-card-visual img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform .7s var(--ease);
+    }
+    .univ-card:hover .univ-card-visual img {
+      transform: scale(1.05);
+    }
+
+    /* Placeholder quand pas d'image */
+    .univ-placeholder {
+      position: absolute; inset: 0;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      gap: 1rem;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+    .univ-placeholder-icon {
+      display: none;
+    }
+    .univ-placeholder span {
+      font-size: .75rem; letter-spacing: .12em; text-transform: uppercase;
+      color: var(--text-muted); opacity: .5;
+    }
+
+    /* Badge type de projet */
+    .univ-type-badge {
+      position: absolute; top: 1rem; left: 1rem;
+      display: inline-flex; align-items: center; gap: .4rem;
+      background: rgba(8,8,8,.8); backdrop-filter: blur(10px);
+      border: 1px solid var(--border);
+      border-radius: 100px;
+      padding: .35rem .9rem;
+      font-size: .7rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase;
+      color: var(--text-muted);
+    }
+    .univ-type-badge.pdf-badge {
+      background: rgba(201,169,110,.1);
+      border-color: rgba(201,169,110,.3);
+      color: var(--accent);
+    }
+
+    /* Contenu de la card */
+    .univ-card-body {
+      padding: 1.75rem;
+      display: flex; flex-direction: column;
+      gap: 1rem; flex: 1;
+    }
+
+    .univ-card-meta {
+      display: flex; align-items: center; gap: .5rem; flex-wrap: wrap;
+    }
+    .univ-card-tag {
+      font-size: .65rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase;
+      color: var(--accent); background: var(--accent-glow);
+      padding: .2rem .65rem; border-radius: 100px;
+      border: 1px solid rgba(201,169,110,.2);
+    }
+    .univ-card-year {
+      font-size: .72rem; color: var(--text-muted); margin-left: auto;
+    }
+
+    .univ-card-title {
+      font-family: var(--font-display);
+      font-size: 1.4rem; font-weight: 700;
+      line-height: 1.2;
+      color: var(--text);
+    }
+    .univ-card-full .univ-card-title {
+      font-size: 1.75rem;
+    }
+
+    .univ-card-desc {
+      font-size: .9rem; font-weight: 300;
+      color: var(--text-muted); line-height: 1.7;
+      flex: 1;
+    }
+
+    /* Séparateur */
+    .univ-card-divider {
+      height: 1px; background: var(--border);
+      margin: .25rem 0;
+    }
+
+    /* Footer de la card avec le lien PDF */
+    .univ-card-footer {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 1rem; flex-wrap: wrap;
+    }
+    .univ-card-module {
+      font-size: .78rem; color: var(--text-muted);
+      display: flex; align-items: center; gap: .4rem;
+    }
+    .univ-card-module svg {
+      width: 13px; height: 13px; stroke: var(--accent); flex-shrink: 0;
+    }
+
+    /* Bouton PDF */
+    .btn-pdf {
+      display: inline-flex; align-items: center; gap: .5rem;
+      font-size: .78rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase;
+      color: var(--accent);
+      border: 1px solid rgba(201,169,110,.35);
+      border-radius: 100px;
+      padding: .5rem 1.1rem;
+      transition: background .3s, border-color .3s, color .3s;
+      white-space: nowrap;
+    }
+    .btn-pdf svg {
+      width: 13px; height: 13px; flex-shrink: 0;
+    }
+    .btn-pdf:hover {
+      background: var(--accent);
+      color: var(--bg);
+      border-color: var(--accent);
+    }
+
+    /* Section stats / infos rapides en haut */
+    .univ-stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.5rem;
+      margin-top: 4rem;
+      margin-bottom: 2rem;
+    }
+    .univ-stat {
+      background: var(--bg-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.5rem;
+      display: flex; flex-direction: column; gap: .4rem;
+      transition: border-color .3s;
+    }
+    .univ-stat:hover { border-color: rgba(201,169,110,.25); }
+    .univ-stat-num {
+      font-family: var(--font-display);
+      font-size: 2rem; font-weight: 900;
+      color: var(--accent); line-height: 1;
+    }
+    .univ-stat-label {
+      font-size: .75rem; font-weight: 400; letter-spacing: .06em;
+      color: var(--text-muted);
+    }
+
+    /* ─────────────────────────────────────────
+       RESPONSIVE
+    ───────────────────────────────────────── */
+    @media (max-width: 1100px) {
+      .univ-stats { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 900px) {
+      .univ-card, .univ-card-full { grid-column: span 12; }
+      .univ-card-full .univ-card-visual { aspect-ratio: 16/9; }
+      .univ-stats { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 700px) {
+      .univ-hero-content { padding: 0 1.25rem 2.5rem; }
+      .univ-grid { gap: 1.25rem; margin-top: 2.5rem; }
+      .univ-stats { grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 2.5rem; }
+      .univ-card-title { font-size: 1.2rem; }
+      .univ-card-full .univ-card-title { font-size: 1.4rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-follower" id="cursor-follower"></div>
+
+  <!-- NAV -->
+  <nav class="nav" id="nav">
+    <div class="nav-logo"><span class="logo-initials">NM</span></div>
+    <ul class="nav-links">
+      <li><a href="index.html#work" class="nav-link">Projets</a></li>
+      <li><a href="index.html#skills" class="nav-link">Compétences</a></li>
+      <li><a href="index.html#players" class="nav-link">Joueurs</a></li>
+      <li><a href="index.html#contact" class="nav-link">Contact</a></li>
+    </ul>
+    <div class="nav-menu" id="navMenu">
+      <span></span><span></span><span></span>
+    </div>
+  </nav>
+
+  <div class="mobile-menu" id="mobileMenu">
+    <ul>
+      <li><a href="index.html#work" class="mobile-link">Projets</a></li>
+      <li><a href="index.html#skills" class="mobile-link">Compétences</a></li>
+      <li><a href="index.html#players" class="mobile-link">Joueurs</a></li>
+      <li><a href="index.html#contact" class="mobile-link">Contact</a></li>
+    </ul>
+  </div>
+
+  <!-- ═══════════════════════════════════════
+       HERO
+  ════════════════════════════════════════ -->
+
+  
+  <section class="univ-hero">
+    <div class="univ-hero-bg">
+      <div class="orb orb-1"></div>
+      <div class="orb orb-2"></div>
+      <div class="noise-overlay"></div>
+    </div>
+    <div class="univ-hero-overlay"></div>
+
+    <div class="univ-hero-content">
+      <a href="index.html#work" class="back-link reveal-up">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="14" height="14"><polyline points="15 18 9 12 15 6"/></svg>
+        Retour aux projets
+      </a>
+      <div class="projet-tags reveal-up" style="--delay:.05s">
+        <span class="project-tag">Université</span>
+        
+        <span class="project-year-badge">2026</span>
+      </div>
+      <h1 class="projet-title reveal-up" style="--delay:.1s">Projets<br><em>Universitaires</em></h1>
+      <p class="projet-subtitle reveal-up" style="--delay:.18s">
+        Travaux réalisés durant ma formation : BUT MMI - Troyes. <br>
+      </p>
+    </div>
+  </section>
+
+  
+    <div class="container">
+     
+
+
+      <div class="univ-grid">
+
+        <!-- ══════════════════════════════
+             PROJET LARGE (pleine largeur)
+             Exemple : mémoire, rapport…
+        ═══════════════════════════════ -->
+        <article class="univ-card univ-card-full reveal-up">
+  <div class="univ-card-visual">
+
+    <!-- ✅ IMAGE CORRECTE (plus dans le placeholder) -->
+    <img src="images/lumi.png" alt="Photo 4">
+
+    <!-- ❌ PLACEHOLDER SUPPRIMÉ (inutile si image réelle) -->
+
+    <span class="univ-type-badge pdf-badge">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="11" height="11">
+        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+        <polyline points="14 2 14 8 20 8"/>
+      </svg>
+      PDF disponible
+    </span>
+
+  </div>
+
+  <div class="univ-card-body">
+    <div class="univ-card-meta">
+      <span class="univ-card-tag">Exprimer</span>
+      <span class="univ-card-tag">Concevoir</span>
+      <span class="univ-card-tag">Comprendre</span>
+      <span class="univ-card-year">2026</span>
+    </div>
+
+    <h2 class="univ-card-title">Concevoir une recommandation de communication numérique</h2>
+
+    <p class="univ-card-desc">
+     Création d'une marque de boisson et d'une stratégie de communication.
+    </p>
+
+    <div class="univ-card-divider"></div>
+
+    <div class="univ-card-footer">
+      <span class="univ-card-module">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
+          <path d="M6 12v5c3 3 9 3 12 0v-5"/>
+        </svg>
+        Professeur - Anthony FROLI
+      </span>
+
+       <a href="images/sae1.pdf" target="_blank" rel="noopener" class="btn-pdf">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+      <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+      <polyline points="14 2 14 8 20 8"/>
+      <line x1="16" y1="13" x2="8" y2="13"/>
+      <line x1="16" y1="17" x2="8" y2="17"/>
+      <polyline points="10 9 9 9 8 9"/>
+    </svg>
+    Ouvrir le PDF
+  </a>
+
+</article>
+
+       <!-- PROJET 2 -->
+<article class="univ-card reveal-up" style="--delay:.05s">
+  <div class="univ-card-visual">
+
+    <img src="images/mojotunes.png" alt="Projet 2">
+
+    <span class="univ-type-badge">
+      PDF Disponible
+    </span>
+  </div>
+
+  <div class="univ-card-body">
+    <div class="univ-card-meta">
+      <span class="univ-card-tag">Exprimer</span>
+      <span class="univ-card-tag">Concevoir</span>
+      <span class="univ-card-year">2026</span>
+    </div>
+
+    <h3 class="univ-card-title">Produire les éléments d'une communication visuelle</h3>
+
+    <p class="univ-card-desc">
+      Création d'un logo et des éléments graphiques de la marque.
+    </p>
+
+    <div class="univ-card-divider"></div>
+
+    <div class="univ-card-footer">
+      <span class="univ-card-module">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
+          <path d="M6 12v5c3 3 9 3 12 0v-5"/>
+        </svg>
+        Professeur - Ariane LOIZON
+      </span>
+
+      <a href="images/sae2.pdf" target="_blank" class="btn-pdf">
+        Ouvrir le PDF
+      </a>
+    </div>
+  </div>
+</article>
+
+
+<!-- PROJET 3 -->
+<article class="univ-card reveal-up" style="--delay:.1s">
+  <div class="univ-card-visual">
+
+    <img src="images/burger.png" alt="Projet 3">
+
+    <span class="univ-type-badge">
+      PDF disponible
+    </span>
+  </div>
+
+  <div class="univ-card-body">
+    <div class="univ-card-meta">
+      <span class="univ-card-tag">Exprimer</span>
+      <span class="univ-card-tag">Concevoir</span>
+      <span class="univ-card-year">2026</span>
+    </div>
+
+    <h3 class="univ-card-title">Création d’une newsletter pour un fast food
+</h3>
+
+    <p class="univ-card-desc">
+      Création d'une marque de burger + newsletter.
+    </p>
+
+    <div class="univ-card-divider"></div>
+
+    <div class="univ-card-footer">
+      <span class="univ-card-module">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
+          <path d="M6 12v5c3 3 9 3 12 0v-5"/>
+        </svg>
+        Professeur - Anthony FROLI
+      </span>
+
+      <a href="images/newsletterburger.pdf" target="_blank" class="btn-pdf">
+        Ouvrir le PDF
+      </a>
+    </div>
+  </div>
+</article>
+
+<!-- PROJET 4 -->
+<article class="univ-card reveal-up" style="--delay:.15s">
+  <div class="univ-card-visual">
+
+    <img src="images/autoecole.png" alt="Projet 4">
+
+    <span class="univ-type-badge">
+      PDF disponible
+    </span>
+  </div>
+
+  <div class="univ-card-body">
+    <div class="univ-card-meta">
+      <span class="univ-card-tag">Exprimer</span>
+      <span class="univ-card-tag">Concevoir</span>
+      <span class="univ-card-year">2026</span>
+    </div>
+
+    <h3 class="univ-card-title">Création d’une newsletter
+pour une auto école
+</h3>
+
+    <p class="univ-card-desc">
+      Recréer la communication de l'auto école : POPEYE.
+    </p>
+
+    <div class="univ-card-divider"></div>
+
+    <div class="univ-card-footer">
+      <span class="univ-card-module">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
+          <path d="M6 12v5c3 3 9 3 12 0v-5"/>
+        </svg>
+       Professeur - Anthony FROLI
+      </span>
+
+      <a href="images/autoecole.pdf" target="_blank" class="btn-pdf">
+        Ouvrir le PDF
+      </a>
+    </div>
+  </div>
+</article>
+
+<!-- PROJET 5 -->
+<article class="univ-card reveal-up" style="--delay:.2s">
+  <div class="univ-card-visual">
+
+    <img src="images/portesouvertes.png" alt="Projet 5">
+
+    <span class="univ-type-badge">
+      PDF disponible
+    </span>
+  </div>
+
+  <div class="univ-card-body">
+    <div class="univ-card-meta">
+      <span class="univ-card-tag">Exprimer</span>
+      <span class="univ-card-tag">Concevoir</span>
+      <span class="univ-card-year">2026</span>
+    </div>
+
+    <h3 class="univ-card-title">Création d’une affiche pour 
+les portes ouvertes
+</h3>
+
+    <p class="univ-card-desc">
+      Création d'une affiche en 1h30 pour une évaluation.
+    </p>
+
+    <div class="univ-card-divider"></div>
+
+    <div class="univ-card-footer">
+      <span class="univ-card-module">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
+          <path d="M6 12v5c3 3 9 3 12 0v-5"/>
+        </svg>
+        Professeur - Anthony FROLI
+
+      </span>
+
+      <a href="images/portesouvertes.pdf" target="_blank" class="btn-pdf">
+        Ouvrir le PDF
+      </a>
+    </div>
+  </div>
+</article>
+
+        <!-- ══════════════════════════════
+             ✦ DUPLIQUEZ UN BLOC .univ-card
+               POUR AJOUTER UN PROJET ✦
+             Copiez du commentaire
+             "PROJET DEMI" jusqu'à </article>
+        ═══════════════════════════════ -->
+
+      </div><!-- /univ-grid -->
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════
+       NAVIGATION ENTRE PROJETS
+  ════════════════════════════════════════ -->
+  <section style="background: var(--bg); padding: 0 0 6rem;">
+    <div class="container">
+      <div class="projet-nav reveal-up">
+        <a href="index.html#work" class="projet-nav-back">← Retour au portfolio</a>
+        <a href="projet-1.html" class="projet-nav-next">
+          
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-logo">NM</div>
+      <p class="footer-copy">© 2026 Mathias Noah — Tous droits réservés</p>
+      <a href="#" class="back-top">↑ Haut de page</a>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
